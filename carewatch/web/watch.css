@@ -1,0 +1,106 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f3ed;
+  --paper: #fffdf8;
+  --ink: #222e29;
+  --muted: #56655e;
+  --line: #dddcd2;
+  --green: #2c5544;
+  --soft: #e9efe5;
+  font: 16px/1.55 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+.shell { max-width: 1320px; padding: 0 clamp(16px, 4vw, 56px); margin: auto; }
+.top, .brand, .row, .session-tools, .card-head, .preview-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.top { min-height: 100px; justify-content: space-between; gap: 18px; }
+.brand { min-width: 0; gap: 13px; }
+.brand img { border-radius: 12px; }
+.brand strong { font-size: clamp(1.05rem, 2.5vw, 1.4rem); }
+.uptime { margin: 0; color: var(--muted); font-size: .83rem; font-variant-numeric: tabular-nums; }
+.session-tools { justify-content: flex-end; flex-wrap: wrap; }
+.layout { display: grid; grid-template-columns: minmax(0, 2.15fr) minmax(280px, 1fr); gap: 20px; align-items: start; }
+.sidebar { display: grid; gap: 20px; min-width: 0; }
+.card { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 21px; }
+.card-head { justify-content: space-between; align-items: flex-start; padding: 20px 22px 16px; }
+.chip {
+  flex: none;
+  background: var(--soft);
+  color: var(--green);
+  font-size: .8rem;
+  padding: 4px 10px;
+  border-radius: 50px;
+}
+.chip.offline { background: #f5e9dc; color: #815338; }
+h1, h2 { margin: 0; }
+h1 { font-size: 1.3rem; }
+h2 { font-size: 1.05rem; }
+p { margin: 0; }
+.screen {
+  margin: 0 12px;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16/9;
+  background: #eae7dc;
+  border-radius: 13px;
+  overflow: hidden;
+  color: var(--muted);
+}
+.screen img { width: 100%; height: 100%; max-height: 78vh; object-fit: contain; display: block; }
+.screen:fullscreen { margin: 0; border-radius: 0; background: #101613; color: white; }
+.screen:fullscreen img { max-height: 100vh; }
+.preview-foot { min-height: 66px; justify-content: space-between; padding: 10px 20px; }
+.preview-foot output { font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.observation { margin: 0 20px; padding: 16px 0 20px; border-top: 1px solid var(--line); }
+.observation p { margin-top: 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.support { padding: 0 18px 18px; }
+.support .card-head { padding-left: 0; padding-right: 0; }
+.subtle { color: var(--muted); font-size: .87rem; }
+.support form { margin-top: 13px; }
+.support .action-row { flex-wrap: wrap; margin-top: 12px; }
+.subtle[role="status"]:not(:empty) { margin-top: 9px; }
+.answer { background: var(--soft); padding: 12px; border-radius: 9px; margin-top: 12px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.alert-list { list-style: none; padding: 0; margin: 0; font-size: .86rem; }
+.alert-list li { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
+.alert-list time { display: block; font-size: .78rem; color: var(--muted); }
+.login { max-width: 430px; margin: 3vh auto; padding: 24px; }
+.login label { display: block; margin: 13px 0 5px; }
+
+button, input { font: inherit; border-radius: 9px; }
+button {
+  min-height: 40px;
+  color: white;
+  background: var(--green);
+  border: 1px solid var(--green);
+  padding: 7px 12px;
+  cursor: pointer;
+  flex: none;
+}
+input { min-width: 0; width: 100%; border: 1px solid var(--line); padding: 8px 11px; background: #fff; color: var(--ink); }
+input:disabled { background: var(--bg); }
+button.quiet { color: var(--green); background: transparent; border-color: var(--line); font-size: .87rem; }
+button:hover:not(:disabled) { filter: brightness(.9); }
+button:disabled { cursor: default; opacity: .5; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+footer { margin: 23px 0; color: var(--muted); font-size: .82rem; }
+
+@media (max-width: 800px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .sidebar { gap: 14px; }
+  .top { min-height: 84px; }
+}
+@media (max-width: 405px) {
+  .top { min-height: 86px; }
+  .brand { gap: 8px; }
+  .brand img { width: 34px; height: 34px; }
+  .session-tools { gap: 4px 7px; }
+  .session-tools button { min-height: 32px; padding: 4px 8px; }
+  .card-head { padding-left: 15px; padding-right: 15px; }
+  .preview-foot { padding-inline: 13px; }
+}
